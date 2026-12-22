@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moore's Law - Moore's Law & Server Power</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f4f7f9; color: #333; line-height: 1.7; }
+        header { background: #0d47a1; color: white; padding: 20px; text-align: center; }
+        nav { background: #1565c0; padding: 12px; text-align: center; }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #0d47a1; margin-top: 30px; }
+        h2:first-child { margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background: #1565c0; color: white; }
+
+        /* Chart Section Styling (100% Offline & Error-Free) */
+        .chart-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .chart-box {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 280px;
+            padding: 20px 10px 10px 10px;
+            margin-top: 25px;
+            border-bottom: 2px solid #94a3b8;
+            border-left: 2px solid #94a3b8;
+            background: linear-gradient(to top, #e2e8f0 1px, transparent 1px);
+            background-size: 100% 25%;
+        }
+        .year-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+            width: 14%;
+        }
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 100%;
+            width: 100%;
+            justify-content: center;
+        }
+        .bar {
+            width: 22px;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .bar:hover {
+            transform: scaleY(1.03);
+            opacity: 0.9;
+        }
+        .bar-perf { background: #0d47a1; }
+        .bar-tdp { background: #64b5f6; }
+        .bar-val {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .year-label {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #0d47a1;
+            font-size: 14px;
+        }
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        .chart-summary {
+            margin-top: 20px;
+            padding: 15px 20px;
+            background: #e3f2fd;
+            border-left: 5px solid #0d47a1;
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        .chart-summary strong { color: #0d47a1; }
+        .chart-summary ul { margin: 8px 0 0 0; padding-left: 20px; }
+
+        footer { text-align: center; padding: 15px; background: #0d47a1; color: white; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header><h1>Moore's Law</h1></header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="moore.html">Moore's Law</a>
+        <a href="power.html">Server Power</a>
+        <a href="solutions.html">Sustainable Solutions</a>
+        <a href="quiz.html">Quiz</a>
+    </nav>
+    <div class="container">
+        <h2>What is Moore's Law?</h2>
+        <p>In 1965, Gordon Moore (co-founder of Intel) observed that the number of transistors that can be placed on a single microchip doubles approximately every two years, leading to lower costs and faster computing performance.</p>
+        
+        <h2>Transistor Count Evolution Over Time</h2>
+        <table>
+            <tr><th>Year</th><th>Processor</th><th>Approximate Transistor Count</th></tr>
+            <tr><td>1971</td><td>Intel 4004</td><td>2,300</td></tr>
+            <tr><td>1993</td><td>Intel Pentium</td><td>3,100,000</td></tr>
+            <tr><td>2010</td><td>Core i7</td><td>1,170,000,000</td></tr>
+            <tr><td>2024</td><td>Modern AI Chips</td><td>Over 100 Billion</td></tr>
+        </table>
+
+        <!-- Chart Section -->
+        <div class="chart-section">
+            <h2>Moore's Law &amp; Server Power Consumption (2005 – 2026)</h2>
+            <p>Comparison between processor performance/density index and maximum Thermal Design Power (TDP in Watts):</p>
+            
+            <div class="chart-box">
+                <div class="year-group">
+                    <div class="bars">
+                        <div class="bar bar-perf" style="height: 8%;"><span class="bar-val">70</span></div>
+                        <div class="bar bar-tdp" style="height: 7%;"><span class="bar-val">65</span></div>
+                    </div>
+                    <span class="year-label">2005</span>
+                </div>
+                <div class="year-group">
+                    <div class="bars">
+                        <div class="bar bar-perf" style="height: 17%;"><span class="bar-val">150</span></div>
+                        <div class="bar bar-tdp" style="height: 14%;"><span class="bar-val">130</span></div>
+                    </div>
+                    <span class="year-label">2010</span>
+                </div>
+                <div class="year-group">
+                    <div class="bars">
+                        <div class="bar bar-perf" style="height: 31%;"><span class="bar-val">280</span></div>
+                        <div class="bar bar-tdp" style="height: 18%;"><span class="bar-val">160</span></div>
+                    </div>
+                    <span class="year-label">2015</span>
+                </div>
+                <div class="year-group">
+                    <div class="bars">
+                        <div class="bar bar-perf" style="height: 50%;"><span class="bar-val">450</span></div>
+                        <div class="bar bar-tdp" style="height: 28%;"><span class="bar-val">250</span></div>
+                    </div>
+                    <span class="year-label">2020</span>
+                </div>
+                <div class="year-group">
+                    <div class="bars">
+                        <div class="bar bar-perf" style="height: 69%;"><span class="bar-val">620</span></div>
+                        <div class="bar bar-tdp" style="height: 39%;"><span class="bar-val">350</span></div>
+                    </div>
+                    <span class="year-label">2023</span>
+                </div>
+                <div class="year-group">
+                    <div class="bars">
+                        <div class="bar bar-perf" style="height: 87%;"><span class="bar-val">780</span></div>
+                        <div class="bar bar-tdp" style="height: 56%;"><span class="bar-val">500</span></div>
+                    </div>
+                    <span class="year-label">2026</span>
+                </div>
+            </div>
+
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #0d47a1;"></div>
+                    <span>Processor Performance / Density Index</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #64b5f6;"></div>
+                    <span>Max Processor Power Consumption (TDP - Watts)</span>
+                </div>
+            </div>
+
+            <div class="chart-summary">
+                <strong>2026 Key Metrics:</strong>
+                <ul>
+                    <li><strong>Processor Performance / Density Index:</strong> 780 (Relative Index / Watt)</li>
+                    <li><strong>Max Processor Power Consumption (TDP):</strong> 500 Watts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <footer>Prepared by: Mohab Nour Mohamed &amp; Mohab Mohamed Shawky - Programming &amp; AI Course</footer>
+</body>
+</html>
